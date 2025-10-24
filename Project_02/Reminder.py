@@ -4,6 +4,8 @@ from tkinter import *
 from tkinter import messagebox as mb
 from tkinter import simpledialog as sd
 
+import pygam
+
 t = 0
 
 def set():
@@ -31,6 +33,12 @@ def check():
             play_snd()
             t = 0
     window.after(10000, check)
+
+
+def play_snd():
+    pygam.mixer.init()
+    pygam.mixer.user.load("reminder_mp3")
+    pygam.mixer.music.play
 
 window = Tk()
 window.title("Напоминание")
